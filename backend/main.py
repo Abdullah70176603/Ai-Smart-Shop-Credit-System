@@ -29,13 +29,15 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 BACKEND_DIR = Path(__file__).resolve().parent
 FRONTEND_DIR = BASE_DIR / "frontend"
 ENV_PATH = BACKEND_DIR / ".env"
-DB_PATH = BACKEND_DIR / "al_jannat_khata.db"
+load_dotenv(ENV_PATH)
+
+_custom_db = os.getenv("DB_PATH", "").strip()
+DB_PATH = Path(_custom_db) if _custom_db else (BACKEND_DIR / "al_jannat_khata.db")
 INDEX_HTML = FRONTEND_DIR / "index.html"
+IS_CLOUD = os.name != "nt" and bool(os.getenv("RENDER") or os.getenv("PORT"))
 
 DEFAULT_PAYMENT_OWNER = "Muhammad Abdullah"
 DEFAULT_PAYMENT_NUMBER = "03234209185"
-
-load_dotenv(ENV_PATH)
 
 app = FastAPI(title="Al-Jannat Store — Smart AI Khata API", version="3.0.0")
 app.add_middleware(
@@ -47,6 +49,7 @@ app.add_middleware(
 
 
 def get_conn() -> sqlite3.Connection:
+    DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(DB_PATH, timeout=30.0)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA busy_timeout = 15000")
@@ -730,6 +733,7 @@ def build_state(conn: sqlite3.Connection) -> dict:
         "currentMonth": ym,
         "todayDay": date.today().day,
         "backend": "fastapi-sqlite",
+        "isCloud": IS_CLOUD,
         "openaiConfigured": bool(get_openai_api_key()),
         "whatsappCloudConfigured": bool(get_env_setting("WHATSAPP_TOKEN") and get_env_setting("WHATSAPP_PHONE_ID")),
         "whatsappWeb": get_whatsapp_web_status(),
@@ -1058,6 +1062,7 @@ def health():
     return {
         "status": "ok",
         "db": str(DB_PATH),
+        "isCloud": IS_CLOUD,
         "openaiConfigured": bool(get_openai_api_key()),
         "openaiModel": get_openai_model(),
         "whatsappCloudConfigured": bool(get_env_setting("WHATSAPP_TOKEN") and get_env_setting("WHATSAPP_PHONE_ID")),

@@ -152,7 +152,11 @@ function renderBadges() {
   const wa = appState.whatsappWeb || {};
   const btnLabel = document.getElementById('btnConnectWaLabel');
   const topWaLabel = document.getElementById('btnTopWaLabel');
-  if (wa.loggedIn) {
+  if (appState.whatsappCloudConfigured) {
+    bWa.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span>Cloud API';
+    btnLabel.textContent = 'WhatsApp Cloud Ready';
+    if (topWaLabel) topWaLabel.textContent = 'WhatsApp Cloud';
+  } else if (wa.loggedIn) {
     bWa.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span>Connected';
     btnLabel.textContent = 'WhatsApp Web Connected';
     if (topWaLabel) topWaLabel.textContent = 'WhatsApp Connected';
@@ -160,6 +164,10 @@ function renderBadges() {
     bWa.innerHTML = '<span class="w-2 h-2 rounded-full bg-orange-500"></span>Scan QR';
     btnLabel.textContent = 'Scan QR in Edge';
     if (topWaLabel) topWaLabel.textContent = 'WhatsApp: Scan QR';
+  } else if (appState.isCloud || wa.state === 'edge_not_found') {
+    bWa.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span>1-Click Link';
+    btnLabel.textContent = 'Cloud API Setup';
+    if (topWaLabel) topWaLabel.textContent = 'WhatsApp Link';
   } else {
     bWa.innerHTML = '<span class="w-2 h-2 rounded-full bg-zinc-400"></span>Standby';
     btnLabel.textContent = 'Connect WhatsApp Web';
@@ -633,6 +641,7 @@ function setMicActiveUI(active) {
 
 function scheduleWaStatusPoll(delayMs) {
   if (waPollTimer) clearTimeout(waPollTimer);
+  if (appState.isCloud) return;
   waPollTimer = setTimeout(async () => {
     try {
       const res = await fetch(`${API_BASE}/api/whatsapp/status`);
@@ -1026,11 +1035,21 @@ document.getElementById('btnQuickReminders').addEventListener('click', () => sen
 document.getElementById('btnRunAllReminders').addEventListener('click', () => sendSoftReminder(''));
 
 async function connectOrFocusWhatsApp() {
+  if (appState.isCloud) {
+    switchTab('whatsapp');
+    showToast('Cloud server par Edge available nahi — Render Environment mein WHATSAPP_TOKEN lagayein ya 1-click Send link use karein.');
+    return;
+  }
   showToast('Checking / opening WhatsApp Web in Microsoft Edge...');
   try {
     const res = await fetch(`${API_BASE}/api/whatsapp/connect`, { method: 'POST' });
     const data = await res.json();
     await syncFromBackend();
+    if (data.state === 'edge_not_found') {
+      switchTab('whatsapp');
+      showToast('Microsoft Edge is environment par nahi mila — 1-click WhatsApp link ya Meta Cloud API use karein.');
+      return;
+    }
     scheduleWaStatusPoll(data.loggedIn ? 15000 : 4000);
     showToast(data.loggedIn ? 'WhatsApp Web connected & auto-sending active!' : 'Edge window open hai — WhatsApp QR scan karein.');
   } catch (e) {

@@ -1,0 +1,24 @@
+# Environment variables & secrets
+.env
+.env.*
+backend/.env
+backend/.env.*
+!.env.example
+!backend/.env.example
+
+# Python virtual environment & bytecode
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Local SQLite database, WhatsApp browser profile & logs
+backend/*.db
+backend/*.db-*
+whatsapp_profile/
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.log

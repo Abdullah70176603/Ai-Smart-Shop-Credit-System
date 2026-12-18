@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Al-Jannat Store — Smart AI Khata &amp; WhatsApp Ledger</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="min-h-screen">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Mobile Top Header -->
+    <header class="lg:hidden bg-white border-b border-stone-200 px-4 py-3 flex items-center justify-between sticky top-0 z-40">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl orange-gradient text-white font-extrabold text-sm flex items-center justify-center shadow-sm">AJ</div>
+        <div>
+          <div class="text-sm font-extrabold tracking-tight text-zinc-900 leading-tight">Al-Jannat Store</div>
+          <div class="text-[11px] font-medium text-zinc-500">Smart AI Khata</div>
+        </div>
+      </div>
+      <button id="mobileMenuBtn" type="button" class="px-3 py-1.5 rounded-lg border border-stone-200 text-xs font-semibold text-zinc-700 bg-stone-50">
+        Menu
+      </button>
+    </header>
+
+    <!-- Left Sidebar -->
+    <aside id="sidebar" class="hidden lg:flex lg:w-64 xl:w-72 shrink-0 bg-white border-r border-stone-200 flex-col justify-between p-5 lg:sticky lg:top-0 lg:h-screen z-30">
+      <div class="space-y-6">
+        <!-- Brand Crest -->
+        <div class="flex items-center gap-3 px-1">
+          <div class="w-11 h-11 rounded-2xl orange-gradient text-white font-extrabold text-base flex items-center justify-center shadow-md shadow-orange-500/20">
+            AJ
+          </div>
+          <div>
+            <h1 class="text-base font-extrabold tracking-tight text-zinc-900 leading-tight">Al-Jannat Store</h1>
+            <p class="text-xs font-medium text-zinc-500 mt-0.5">Smart AI Khata &amp; Ledger</p>
+          </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="space-y-1">
+          <div class="px-3 pb-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-400">Workspace</div>
+          <button type="button" class="nav-btn active" data-tab="overview">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span>Overview</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="customers">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            <span>Customers &amp; Limits</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="bills">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+            <span>Itemized Bills</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="whatsapp">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span>WhatsApp &amp; Reminders</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="ranking">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+            <span>Monthly Ranking</span>
+          </button>
+          <button type="button" class="nav-btn" data-tab="ai">
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 1 4 4v2h2a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4h2V6a4 4 0 0 1 4-4z"/></svg>
+            <span>AI Assistant</span>
+          </button>
+        </nav>
+
+        <!-- Live System Health -->
+        <div class="rounded-2xl bg-stone-50 border border-stone-200/80 p-3.5 space-y-2.5">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">System Health</div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-medium text-zinc-600">Database (SQLite)</span>
+            <span id="badgeBackend" class="inline-flex items-center gap-1.5 font-semibold text-zinc-700">
+              <span class="w-2 h-2 rounded-full bg-amber-500"></span>Checking
+            </span>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-medium text-zinc-600">OpenAI &amp; Whisper</span>
+            <span id="badgeOpenAI" class="inline-flex items-center gap-1.5 font-semibold text-zinc-700">
+              <span class="w-2 h-2 rounded-full bg-zinc-400"></span>Checking
+            </span>
+          </div>
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-medium text-zinc-600">WhatsApp Web</span>
+            <span id="badgeWaWeb" class="inline-flex items-center gap-1.5 font-semibold text-zinc-700">
+              <span class="w-2 h-2 rounded-full bg-zinc-400"></span>Standby
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Owner Account + Connect WhatsApp CTA -->
+      <div class="space-y-3 pt-4 border-t border-stone-100">
+        <div class="rounded-2xl bg-orange-50/70 border border-orange-200/70 p-3.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-bold uppercase tracking-wider text-orange-700">Payment Account</span>
+            <span class="text-[10px] font-bold text-orange-600">EasyPaisa / JazzCash</span>
+          </div>
+          <div id="sidebarOwnerName" class="text-xs font-bold text-zinc-900 mt-1">Muhammad Abdullah</div>
+          <div id="sidebarOwnerNumber" class="mono text-xs font-semibold text-orange-700 mt-0.5">03234209185</div>
+        </div>
+
+        <button id="btnConnectWa" type="button" class="w-full orange-gradient hover:opacity-95 text-white font-bold text-xs py-3 px-4 rounded-xl shadow-md shadow-orange-500/20 flex items-center justify-center gap-2 transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          <span id="btnConnectWaLabel">Connect WhatsApp Web</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-[1440px] w-full mx-auto space-y-6">
+      <!-- Top Bar + Quick AI Voice Command Strip -->
+      <section class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 id="pageTitle" class="text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-900">Store Overview</h2>
+            <p id="pageSubtitle" class="text-xs sm:text-sm text-zinc-500 mt-0.5">Voice se udhaar darj karein, cumulative total dekhein aur WhatsApp receipts bhejein.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="btnTopWa" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-xs font-bold text-emerald-700 transition cursor-pointer shadow-xs">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span id="btnTopWaLabel">WhatsApp</span>
+            </button>
+            <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-stone-200 text-xs font-semibold text-zinc-700 cursor-pointer shadow-xs">
+              <input id="autoWaToggle" type="checkbox" checked class="accent-orange-600 w-3.5 h-3.5 rounded" />
+              <span>Auto-WhatsApp on Entry</span>
+            </label>
+            <button id="btnQuickReminders" type="button" class="px-3.5 py-2 rounded-xl bg-white hover:bg-orange-50 border border-stone-200 hover:border-orange-300 text-xs font-bold text-zinc-800 transition cursor-pointer shadow-xs">
+              Send Due Reminders
+            </button>
+          </div>
+        </div>
+
+        <!-- Unified Voice + Text Entry Bar -->
+        <div class="card p-3 sm:p-4 border-orange-200/80">
+          <form id="aiForm" class="flex flex-col md:flex-row items-stretch md:items-center gap-2.5">
+            <div class="flex items-center gap-2 flex-1 min-w-0 bg-stone-50 border border-stone-200 focus-within:border-orange-500 focus-within:bg-white rounded-xl px-3 py-2 transition">
+              <button id="btnVoice" type="button" title="Start / Stop Live Voice Typing" class="shrink-0 w-9 h-9 rounded-lg orange-gradient text-white flex items-center justify-center shadow-sm hover:opacity-95 transition cursor-pointer">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+              </button>
+
+              <select id="voiceLang" title="Voice Typing Language" class="shrink-0 bg-white border border-stone-200 rounded-lg px-2 py-1 text-[11px] font-bold text-zinc-700 outline-none cursor-pointer">
+                <option value="ur-PK">Urdu / Mix</option>
+                <option value="en-US">English</option>
+              </select>
+
+              <input id="aiInput" type="text" autocomplete="off" placeholder="Mic dabayein aur bolein — alfaaz foran yahan live type honge (e.g. 'Shahmeer 500')" class="flex-1 min-w-0 bg-transparent border-none outline-none text-sm font-semibold text-zinc-900 placeholder-zinc-400" />
+            </div>
+
+            <button id="btnSubmitEntry" type="submit" class="shrink-0 orange-gradient hover:opacity-95 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-md shadow-orange-500/20 transition cursor-pointer">
+              Add Entry
+            </button>
+          </form>
+
+          <!-- Live Recording Strip (does not squish aiInput) -->
+          <div id="waveBox" class="hidden mt-2.5 items-center justify-between gap-2 px-3 py-2 rounded-xl bg-orange-50 border border-orange-200">
+            <div class="flex items-center gap-2.5">
+              <div class="flex items-center gap-1 h-4">
+                <span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span><span class="wave-bar"></span>
+              </div>
+              <span class="text-xs font-bold text-orange-700">Listening &amp; Typing Live... (bol kar chup hon ya Stop dabayein)</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="btnStopVoiceOnly" type="button" class="text-[11px] font-bold text-orange-700 bg-white border border-orange-200 hover:bg-orange-100 px-2.5 py-1 rounded-lg cursor-pointer">Type Only</button>
+              <button id="btnStopVoice" type="button" class="text-[11px] font-extrabold text-white bg-orange-600 hover:bg-orange-700 px-3 py-1 rounded-lg cursor-pointer">Save + Send</button>
+            </div>
+          </div>
+
+          <div class="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[11px] font-semibold text-zinc-400 mr-1">Quick Try:</span>
+              <button type="button" data-sample="Shahmeer 500 2kg cheeni" class="sample-chip text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-orange-50 hover:text-orange-700 text-zinc-600 transition cursor-pointer">Shahmeer 500 2kg cheeni</button>
+              <button type="button" data-sample="Usman ka 400 wasool ho gaya" class="sample-chip text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-emerald-50 hover:text-emerald-700 text-zinc-600 transition cursor-pointer">Usman ka 400 wasool ho gaya</button>
+              <button type="button" data-sample="Usman ki credit limit 20000 kar do" class="sample-chip text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-orange-50 hover:text-orange-700 text-zinc-600 transition cursor-pointer">Usman ki limit 20000 kar do</button>
+            </div>
+            <div id="voiceStatusText" class="text-[11px] font-medium text-zinc-500">Live Voice Typing + Whisper AI ready</div>
+          </div>
+        </div>
+
+        <!-- Live Feedback Toast -->
+        <div id="toastBanner" class="hidden card px-4 py-3 border-orange-300 bg-orange-50/90 flex items-center justify-between gap-3">
+          <div id="toastMessage" class="text-xs sm:text-sm font-semibold text-zinc-900"></div>
+          <button id="toastClose" type="button" class="text-xs font-bold text-orange-700 hover:underline shrink-0 cursor-pointer">Dismiss</button>
+        </div>
+      </section>
+
+      <!-- TAB 1: OVERVIEW -->
+      <section id="tab-overview" class="tab-panel space-y-6">
+        <!-- 4 KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
+          <div class="card p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-zinc-500">Total Receivable</span>
+              <span class="w-8 h-8 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </span>
+            </div>
+            <div class="mt-3">
+              <div id="kpiTotalReceivable" class="mono text-2xl font-extrabold text-zinc-900">Rs. 0</div>
+              <div id="kpiCustomerCount" class="text-xs font-medium text-zinc-500 mt-1">0 active customer accounts</div>
+            </div>
+          </div>
+
+          <div class="card p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-zinc-500">Top Monthly Khata</span>
+              <span class="w-8 h-8 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+              </span>
+            </div>
+            <div class="mt-3">
+              <div id="kpiTopCustomer" class="text-2xl font-extrabold text-zinc-900 truncate">—</div>
+              <div id="kpiTopAmount" class="mono text-xs font-semibold text-orange-600 mt-1">Rs. 0 this month</div>
+            </div>
+          </div>
+
+          <div class="card p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-zinc-500">Credit Limit Alerts</span>
+              <span class="w-8 h-8 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </span>
+            </div>
+            <div class="mt-3">
+              <div id="kpiAlertsCount" class="mono text-2xl font-extrabold text-zinc-900">0</div>
+              <div id="kpiAlertsSub" class="text-xs font-medium text-zinc-500 mt-1">All accounts under limit</div>
+            </div>
+          </div>
+
+          <div class="card p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-zinc-500">WhatsApp Dispatch</span>
+              <span class="w-8 h-8 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </span>
+            </div>
+            <div class="mt-3">
+              <div id="kpiWaCount" class="mono text-2xl font-extrabold text-zinc-900">0 Sent</div>
+              <div id="kpiWaSub" class="text-xs font-medium text-zinc-500 mt-1">0 pending queue</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Balanced 7 / 5 Split: Left Ledger + Bills, Right AI Chatbot -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left 7 Cols -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Customer Khata & Credit Health -->
+            <div class="card p-5 sm:p-6">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="text-base font-extrabold text-zinc-900">Customer Khata &amp; Credit Health</h3>
+                  <p class="text-xs text-zinc-500 mt-0.5">Cumulative baqaya aur monthly udhaar limits</p>
+                </div>
+                <button type="button" data-go-tab="customers" class="text-xs font-bold text-orange-600 hover:text-orange-700 cursor-pointer">+ Add / Manage</button>
+              </div>
+              <div id="overviewCustomersList" class="space-y-3"></div>
+            </div>
+
+            <!-- Recent Bills & Cumulative Receipts -->
+            <div class="card p-5 sm:p-6">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="text-base font-extrabold text-zinc-900">Recent Bills &amp; Cumulative Totals</h3>
+                  <p class="text-xs text-zinc-500 mt-0.5">Har entry mein pichla hisab + naya saaman auto-jama hota hai</p>
+                </div>
+                <button type="button" data-go-tab="bills" class="text-xs font-bold text-orange-600 hover:text-orange-700 cursor-pointer">View All →</button>
+              </div>
+              <div id="overviewRecentBills" class="divide-y divide-stone-100"></div>
+            </div>
+          </div>
+
+          <!-- Right 5 Cols: Docked OpenAI Assistant -->
+          <div class="lg:col-span-5">
+            <div class="card flex flex-col h-[620px] overflow-hidden">
+              <div class="px-5 py-4 border-b border-stone-100 flex items-center justify-between bg-stone-50/70">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-xl orange-gradient text-white flex items-center justify-center font-extrabold text-xs shadow-sm">AI</div>
+                  <div>
+                    <h3 class="text-sm font-extrabold text-zinc-900 leading-tight">Al-Jannat AI Assistant</h3>
+                    <p class="text-[11px] font-medium text-zinc-500">Store products, khata totals &amp; live actions</p>
+                  </div>
+                </div>
+                <span id="chatEngineBadge" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-orange-100 text-orange-700">OpenAI</span>
+              </div>
+
+              <div id="miniChatMessages" class="flex-1 overflow-y-auto custom-scroll p-4 space-y-3 bg-stone-50/30">
+                <div class="bg-white border border-stone-200 rounded-2xl rounded-tl-sm p-3.5 text-xs text-zinc-700 leading-relaxed shadow-xs">
+                  Assalam-o-Alaikum! Main <strong>Al-Jannat Store AI</strong> hoon. Mujh se kisi customer ka total poochein, udhaar darj karwayein, ya store ke items aur limits ke baare mein sawaal karein.
+                </div>
+              </div>
+
+              <div class="p-3.5 border-t border-stone-100 bg-white space-y-2.5">
+                <div class="flex flex-wrap gap-1.5">
+                  <button type="button" data-chat-prompt="Store mein kaunse customers par limit alert hai?" class="chat-prompt-chip text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-orange-50 hover:text-orange-700 text-zinc-600 transition cursor-pointer">Limit alerts?</button>
+                  <button type="button" data-chat-prompt="Shahmeer ka total khata aur aakhri bill batao" class="chat-prompt-chip text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-orange-50 hover:text-orange-700 text-zinc-600 transition cursor-pointer">Shahmeer total?</button>
+                  <button type="button" data-chat-prompt="Store mein total kitna baqaya lena hai?" class="chat-prompt-chip text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-stone-100 hover:bg-orange-50 hover:text-orange-700 text-zinc-600 transition cursor-pointer">Total baqaya?</button>
+                </div>
+                <form id="miniChatForm" class="flex items-center gap-2">
+                  <input id="miniChatInput" type="text" placeholder="Ask about store, bills or khata..." class="flex-1 min-w-0 bg-stone-50 border border-stone-200 focus:border-orange-500 focus:bg-white rounded-xl px-3.5 py-2.5 text-xs font-medium outline-none" />
+                  <button type="submit" class="shrink-0 orange-gradient hover:opacity-95 text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm cursor-pointer">Send</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: CUSTOMERS & CREDIT LIMITS -->
+      <section id="tab-customers" class="tab-panel hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Add Customer Card -->
+          <div class="lg:col-span-4 card p-5 sm:p-6">
+            <h3 class="text-base font-extrabold text-zinc-900">Add New Customer</h3>
+            <p class="text-xs text-zinc-500 mt-0.5 mb-4">Phone aur credit limit set karein taake WhatsApp aur alerts auto chalein.</p>
+            <form id="newCustomerForm" class="space-y-3.5">
+              <div>
+                <label class="block text-xs font-bold text-zinc-700 mb-1">Customer Name</label>
+                <input id="custName" type="text" required placeholder="e.g. Hamza / Bilal" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-sm outline-none focus:border-orange-500 focus:bg-white" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-zinc-700 mb-1">WhatsApp Number</label>
+                <input id="custPhone" type="text" placeholder="03001234567" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-sm mono outline-none focus:border-orange-500 focus:bg-white" />
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold text-zinc-700 mb-1">Credit Limit (Rs.)</label>
+                  <input id="custLimit" type="number" value="5000" min="0" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-sm mono outline-none focus:border-orange-500 focus:bg-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-zinc-700 mb-1">Due Day (1–28)</label>
+                  <input id="custDueDay" type="number" value="1" min="1" max="28" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-sm mono outline-none focus:border-orange-500 focus:bg-white" />
+                </div>
+              </div>
+              <button type="submit" class="w-full orange-gradient hover:opacity-95 text-white font-bold text-sm py-2.5 rounded-xl shadow-md shadow-orange-500/20 cursor-pointer">
+                + Add Customer Account
+              </button>
+            </form>
+          </div>
+
+          <!-- Customers Directory -->
+          <div class="lg:col-span-8 card p-5 sm:p-6">
+            <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+              <div>
+                <h3 class="text-base font-extrabold text-zinc-900">All Customer Accounts</h3>
+                <p class="text-xs text-zinc-500 mt-0.5">Edit phone, limit, due day ya direct soft payment reminder bhejein</p>
+              </div>
+              <input id="customerSearch" type="text" placeholder="Search customer..." class="rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2 text-xs font-medium outline-none focus:border-orange-500 focus:bg-white w-full sm:w-56" />
+            </div>
+            <div id="customersGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: ITEMIZED BILLS -->
+      <section id="tab-bills" class="tab-panel hidden space-y-6">
+        <div class="card p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+            <div>
+              <h3 class="text-base font-extrabold text-zinc-900">Complete Itemized Khata Ledger</h3>
+              <p class="text-xs text-zinc-500 mt-0.5">Every entry records exact date, time, items, previous balance &amp; updated total</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="billSearch" type="text" placeholder="Filter by customer or item..." class="rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2 text-xs font-medium outline-none focus:border-orange-500 focus:bg-white w-56" />
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-stone-200 text-[11px] font-bold uppercase tracking-wider text-zinc-400">
+                  <th class="py-3 pr-4">Date &amp; Time</th>
+                  <th class="py-3 pr-4">Customer</th>
+                  <th class="py-3 pr-4">Items / Description</th>
+                  <th class="py-3 pr-4">Type</th>
+                  <th class="py-3 pr-4 text-right">Amount</th>
+                  <th class="py-3 pr-4 text-right">Prev → New Total</th>
+                  <th class="py-3 text-right">Receipt</th>
+                </tr>
+              </thead>
+              <tbody id="billsTableBody" class="divide-y divide-stone-100 text-xs"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: WHATSAPP & PAYMENT REMINDERS -->
+      <section id="tab-whatsapp" class="tab-panel hidden space-y-6">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Payment Settings + Auto Reminder Control -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="card p-5 sm:p-6 space-y-4">
+              <div>
+                <h3 class="text-base font-extrabold text-zinc-900">EasyPaisa / JazzCash Details</h3>
+                <p class="text-xs text-zinc-500 mt-0.5">Har month-end / due-day reminder mein yeh details khud attach hoti hain.</p>
+              </div>
+              <div class="space-y-3">
+                <div>
+                  <label class="block text-xs font-bold text-zinc-700 mb-1">Account Title</label>
+                  <input id="payOwnerName" type="text" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-sm outline-none focus:border-orange-500 focus:bg-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-zinc-700 mb-1">EasyPaisa Number</label>
+                  <input id="payEasypaisa" type="text" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-sm mono outline-none focus:border-orange-500 focus:bg-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-zinc-700 mb-1">JazzCash Number</label>
+                  <input id="payJazzcash" type="text" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-sm mono outline-none focus:border-orange-500 focus:bg-white" />
+                </div>
+                <div class="flex gap-2.5 pt-1">
+                  <button id="btnSavePaymentSettings" type="button" class="flex-1 orange-gradient hover:opacity-95 text-white font-bold text-xs py-2.5 rounded-xl shadow-sm cursor-pointer">Save Account</button>
+                  <button id="btnRunAllReminders" type="button" class="flex-1 bg-zinc-900 hover:bg-zinc-800 text-white font-bold text-xs py-2.5 rounded-xl cursor-pointer">Send All Due Reminders</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="card p-5 sm:p-6 space-y-3">
+              <h3 class="text-sm font-extrabold text-zinc-900">WhatsApp Web &amp; Maintenance</h3>
+              <p id="waBridgeStatusDesc" class="text-xs text-zinc-500 leading-relaxed">
+                Click <strong>Connect WhatsApp Web</strong> in the sidebar and scan the QR code once in Microsoft Edge to enable background auto-sending.
+              </p>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button id="btnRefreshWaStatus" type="button" class="px-3.5 py-2 rounded-xl border border-stone-200 bg-stone-50 hover:bg-stone-100 text-xs font-bold text-zinc-700 cursor-pointer">Check WhatsApp Status</button>
+                <button id="btnReset" type="button" class="px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs font-bold text-rose-700 cursor-pointer">Reset Demo Data</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- WhatsApp & Email Dispatch Queue -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="card p-5 sm:p-6">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="text-base font-extrabold text-zinc-900">WhatsApp Receipts &amp; Reminder Queue</h3>
+                  <p class="text-xs text-zinc-500 mt-0.5">Auto-dispatched logs aur manual 1-click WhatsApp send buttons</p>
+                </div>
+              </div>
+              <div id="whatsappLogsList" class="space-y-3 max-h-[380px] overflow-y-auto custom-scroll pr-1"></div>
+            </div>
+
+            <div class="card p-5 sm:p-6">
+              <div class="flex items-center justify-between mb-4">
+                <div>
+                  <h3 class="text-base font-extrabold text-zinc-900">Owner Email Notifications</h3>
+                  <p class="text-xs text-zinc-500 mt-0.5">Backup ledger alerts for Muhammad Abdullah</p>
+                </div>
+              </div>
+              <div id="emailLogsList" class="space-y-2.5 max-h-[240px] overflow-y-auto custom-scroll pr-1"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: MONTHLY RANKING -->
+      <section id="tab-ranking" class="tab-panel hidden space-y-6">
+        <div class="card p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-6">
+            <div>
+              <h3 class="text-base font-extrabold text-zinc-900">Monthly Highest Khata Ranking</h3>
+              <p class="text-xs text-zinc-500 mt-0.5">Kaunse customer ka is mahine sabse zyada udhaar hai</p>
+            </div>
+          </div>
+          <div id="rankingBars" class="space-y-4"></div>
+        </div>
+      </section>
+
+      <!-- TAB 6: FULL AI ASSISTANT -->
+      <section id="tab-ai" class="tab-panel hidden space-y-6">
+        <div class="card flex flex-col h-[640px] overflow-hidden">
+          <div class="px-6 py-4 border-b border-stone-100 flex items-center justify-between bg-stone-50/70">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl orange-gradient text-white flex items-center justify-center font-extrabold text-sm shadow-sm">AI</div>
+              <div>
+                <h3 class="text-base font-extrabold text-zinc-900">Al-Jannat Smart Store Chatbot</h3>
+                <p class="text-xs text-zinc-500">Product-scoped OpenAI assistant that reads &amp; updates your live khata database</p>
+              </div>
+            </div>
+          </div>
+          <div id="fullChatMessages" class="flex-1 overflow-y-auto custom-scroll p-6 space-y-3 bg-stone-50/30">
+            <div class="bg-white border border-stone-200 rounded-2xl rounded-tl-sm p-4 text-sm text-zinc-700 leading-relaxed max-w-2xl shadow-xs">
+              Assalam-o-Alaikum! Main sirf <strong>Al-Jannat Store</strong> ke saaman, bills, customer totals aur WhatsApp notifications ke baare mein madad karta hoon. Koi bhi sawaal poochein!
+            </div>
+          </div>
+          <div class="p-4 border-t border-stone-100 bg-white">
+            <form id="chatForm" class="flex items-center gap-3">
+              <input id="chatInput" type="text" placeholder="Ask about customers, credit limits, products, or enter khata..." class="flex-1 bg-stone-50 border border-stone-200 focus:border-orange-500 focus:bg-white rounded-xl px-4 py-3 text-sm outline-none" />
+              <button type="submit" class="orange-gradient hover:opacity-95 text-white font-bold text-sm px-6 py-3 rounded-xl shadow-md shadow-orange-500/20 cursor-pointer">Send</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Edit Customer Settings Modal -->
+  <div id="customerModal" class="hidden fixed inset-0 z-50 bg-zinc-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="card w-full max-w-md p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="modalCustTitle" class="text-base font-extrabold text-zinc-900">Edit Customer</h3>
+        <button id="closeCustomerModal" type="button" class="text-xs font-bold text-zinc-400 hover:text-zinc-700 cursor-pointer">✕ Close</button>
+      </div>
+      <div class="space-y-3">
+        <input id="editCustId" type="hidden" />
+        <div>
+          <label class="block text-xs font-bold text-zinc-700 mb-1">WhatsApp Number</label>
+          <input id="editCustPhone" type="text" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-sm mono outline-none focus:border-orange-500 focus:bg-white" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-zinc-700 mb-1">Credit Limit (Rs.)</label>
+            <input id="editCustLimit" type="number" min="0" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-sm mono outline-none focus:border-orange-500 focus:bg-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-zinc-700 mb-1">Due Day (1–28)</label>
+            <input id="editCustDueDay" type="number" min="1" max="28" class="w-full rounded-xl border border-stone-200 bg-stone-50 px-3.5 py-2.5 text-sm mono outline-none focus:border-orange-500 focus:bg-white" />
+          </div>
+        </div>
+      </div>
+      <div class="flex gap-2.5 pt-2">
+        <button id="btnSaveCustModal" type="button" class="flex-1 orange-gradient text-white font-bold text-xs py-2.5 rounded-xl cursor-pointer">Save Changes</button>
+        <button id="btnModalRemind" type="button" class="flex-1 bg-zinc-900 text-white font-bold text-xs py-2.5 rounded-xl cursor-pointer">Send Soft Reminder</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

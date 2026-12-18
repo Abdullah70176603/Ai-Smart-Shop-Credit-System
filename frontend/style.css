@@ -1,0 +1,80 @@
+:root {
+  --bg-studio: #f6f4f1;
+  --surface: #ffffff;
+  --surface-soft: #faf9f7;
+  --orange: #ff6b00;
+  --orange-deep: #ea580c;
+  --orange-tint: #fff3eb;
+  --ink: #18181b;
+  --muted: #71717a;
+  --border: #e7e5e4;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-studio);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+}
+.mono { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+.tabular { font-variant-numeric: tabular-nums; }
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 1px 2px rgba(24, 24, 27, 0.03), 0 8px 24px -12px rgba(24, 24, 27, 0.06);
+}
+
+.orange-gradient {
+  background: linear-gradient(135deg, #ff6b00 0%, #ea580c 100%);
+}
+
+.nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #52525b;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  text-align: left;
+}
+.nav-btn:hover {
+  background: #f4f4f5;
+  color: #18181b;
+}
+.nav-btn.active {
+  background: var(--orange-tint);
+  color: var(--orange-deep);
+  font-weight: 700;
+}
+
+.wave-bar {
+  width: 3px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--orange);
+  animation: pulseWave 0.75s ease-in-out infinite;
+}
+.wave-bar:nth-child(2) { animation-delay: 0.12s; }
+.wave-bar:nth-child(3) { animation-delay: 0.24s; }
+.wave-bar:nth-child(4) { animation-delay: 0.36s; }
+.wave-bar:nth-child(5) { animation-delay: 0.48s; }
+@keyframes pulseWave {
+  0%, 100% { transform: scaleY(0.35); opacity: 0.55; }
+  50% { transform: scaleY(1.1); opacity: 1; }
+}
+
+.custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+.custom-scroll::-webkit-scrollbar-track { background: transparent; }
+.custom-scroll::-webkit-scrollbar-thumb { background: #d6d3d1; border-radius: 999px; }
+.custom-scroll::-webkit-scrollbar-thumb:hover { background: #a8a29e; }
